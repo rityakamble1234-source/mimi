@@ -1,48 +1,80 @@
-
 package com.mimi.marathi
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
 import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import java.util.Locale
 
 class MainActivity : Activity(), TextToSpeech.OnInitListener {
+
     private lateinit var webView: WebView
     private var tts: TextToSpeech? = null
-    private val REQ_VOICE = 101
+    private var ttsReady = false
+    private val reqVoice = 101
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        tts = TextToSpeech(this, this)
 
-        webView = WebView(this)
+        webView = WebView(this).apply {
+            setBackgroundColor(Color.parseColor("#05080e"))
+        }
         setContentView(webView)
+
+        try {
+            tts = TextToSpeech(this, this)
+        } catch (_: Exception) {
+            tts = null
+        }
 
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false
             mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+            allowFileAccess = true
         }
-        webView.webViewClient = WebViewClient()
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun onReceivedError(
+                view: WebView?,
+                errorCode: Int,
+                description: String?,
+                failingUrl: String?
+            ) {
+                val safeMsg = (description ?: "WebView load error")
+                    .replace("\\", "\\\\")
+                    .replace("'", "\\'")
+                view?.evaluateJavascript(
+                    "if (document.getElementById('caption')) document.getElementById('caption').textContent = 'Error: $safeMsg';",
+                    null
+                )
+            }
+        }
+        webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(MimiBridge(), "MimiBridge")
         webView.loadUrl("file:///android_asset/index.html")
     }
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
+            val engine = tts ?: return
             val mr = Locale("mr", "IN")
-            tts?.language = if (tts?.isLanguageAvailable(mr) ?: 0 >= TextToSpeech.LANG_AVAILABLE) mr else Locale("hi", "IN")
-            tts?.setPitch(1.35f)
-            tts?.setSpeechRate(1.05f)
+            val hi = Locale("hi", "IN")
+            val langResult = engine.isLanguageAvailable(mr)
+            engine.language = if (langResult >= TextToSpeech.LANG_AVAILABLE) mr else hi
+            engine.setPitch(1.35f)
+            engine.setSpeechRate(1.05f)
+            ttsReady = true
         }
     }
 
@@ -50,41 +82,65 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         @JavascriptInterface
         fun speakMarathi(text: String) {
             runOnUiThread {
-                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "mimi_utt")
+                if (ttsReady) {
+                    try {
+                        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "mimi_utt")
+                    } catch (_: Exception) {
+                    }
+                }
             }
         }
 
         @JavascriptInterface
         fun startVoice() {
             runOnUiThread {
-                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "mr-IN")
+                try {
+                    val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                        putExtra(
+                            RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                            RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+                        )
+                        putExtra(RecognizerIntent.EXTRA_LANGUAGE, "mr-IN")
+                    }
+                    startActivityForResult(intent, reqVoice)
+                } catch (_: Exception) {
+                    webView.evaluateJavascript(
+                        "window.onNativeSpeechResult && window.onNativeSpeechResult('voice unavailable');",
+                        null
+                    )
                 }
-                startActivityForResult(intent, REQ_VOICE)
             }
         }
 
         @JavascriptInterface
         fun onAction(action: String, payload: String) {
             runOnUiThread {
-                when (action) {
-                    "YOUTUBE" -> {
-                        val url = if (payload == "SHORTS") "https://www.youtube.com/shorts" else "https://www.youtube.com"
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                try {
+                    when (action) {
+                        "YOUTUBE" -> {
+                            val url = if (payload == "SHORTS") {
+                                "https://www.youtube.com/shorts"
+                            } else {
+                                "https://www.youtube.com"
+                            }
+                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        }
+                        "MAPS" -> {
+                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=")))
+                        }
+                        "CONTACTS" -> {
+                            startActivity(
+                                Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI)
+                            )
+                        }
+                        "ZOP" -> {
+                            webView.settings.mediaPlaybackRequiresUserGesture = true
+                        }
+                        "OFF" -> {
+                            // Visual off state handled inside index.html
+                        }
                     }
-                    "MAPS" -> {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=")))
-                    }
-                    "CONTACTS" -> {
-                        startActivity(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.CONTENT_URI))
-                    }
-                    "ZOP" -> {
-                        webView.settings.mediaPlaybackRequiresUserGesture = true
-                    }
-                    "OFF" -> {
-                        // Keep screen/app in off visual state; use power button for full device off
-                    }
+                } catch (_: Exception) {
                 }
             }
         }
@@ -92,16 +148,25 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQ_VOICE && resultCode == RESULT_OK) {
-            val res = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() ?: return
-            val escaped = res.replace("\\", "\\\\").replace("'", "\\'")
+        if (requestCode == reqVoice && resultCode == RESULT_OK) {
+            val res = data
+                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                ?.firstOrNull() ?: return
+            val escaped = res
+                .replace("\\", "\\\\")
+                .replace("'", "\\'")
+                .replace("\n", " ")
+                .replace("\r", " ")
             webView.evaluateJavascript("window.onNativeSpeechResult('$escaped');", null)
         }
     }
 
     override fun onDestroy() {
-        tts?.stop()
-        tts?.shutdown()
+        try {
+            tts?.stop()
+            tts?.shutdown()
+        } catch (_: Exception) {
+        }
         super.onDestroy()
     }
 }
