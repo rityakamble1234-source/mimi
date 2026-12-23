@@ -1,59 +1,56 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Mimi Marathi</title>
-<style>
-  :root {
-    --bg: #05080e; --cyan: #38f2ff; --pink: #ff77b7; --blue: #6ea8fe;
-    --red: #ff4d6d; --yellow: #ffd166; --text: #f2f7ff;
-  }
-  * { box-sizing: border-box; font-family: system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0; height: 100vh; background: var(--bg); color: var(--text);
-    display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
-  }
-  .top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: 0.9; }
-  .pill { background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 999px; }
-  .stage {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    position: relative; transition: opacity 0.3s, filter 0.3s;
-  }
-  .eyes { display: flex; gap: 56px; }
-  .eye {
-    width: 72px; height: 80px; border-radius: 38px; background: var(--cyan);
-    box-shadow: 0 0 28px rgba(56,242,255,0.65); position: relative; transition: all 0.25s;
-  }
-  .eye::after {
-    content: ""; position: absolute; top: 12px; left: 14px; width: 18px; height: 18px;
-    border-radius: 50%; background: rgba(255,255,255,0.9);
-  }
-  .mouth {
-    margin-top: 28px; width: 52px; height: 24px; border-radius: 10px 10px 34px 34px;
-    background: var(--cyan); transition: all 0.2s;
-  }
-  .blink .eye { transform: scaleY(0.08) !important; }
-  .talking .mouth { animation: talk 0.18s infinite alternate; }
-  @keyframes talk { from { height: 10px; } to { height: 34px; width: 64px; } }
-
-  .mood-love .eye, .mood-love .mouth { background: var(--pink); }
-  .mood-sad .eye, .mood-sad .mouth { background: var(--blue); }
-  .mood-angry .eye, .mood-angry .mouth { background: var(--red); }
-  .mood-scared .eye, .mood-scared .mouth { background: var(--yellow); }
-
-  .sleeping { filter: brightness(0.35); }
-  .sleeping .eye { height: 10px !important; border-radius: 999px !important; }
-  .powered-off { opacity: 0.12; filter: grayscale(1); }
-
-  .caption { text-align: center; font-size: 15px; min-height: 44px; padding: 8px; }
-  .bar { display: flex; gap: 8px; }
-  button {
-    flex: 1; padding: 13px; border-radius: 16px; border: none; font-weight: 700;
-    background: var(--cyan); color: #041217; font-size: 14px;
-  }
-  button.sec { background: #172233; color: var(--text); flex: 0.7; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Mimi Marathi</title>
+  <style>
+    :root {
+      --bg: #05080e; --cyan: #38f2ff; --pink: #ff77b7; --blue: #6ea8fe;
+      --red: #ff4d6d; --yellow: #ffd166; --text: #f2f7ff;
+    }
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; height: 100vh; background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
+    }
+    .top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: 0.9; }
+    .pill { background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 999px; }
+    .stage {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; transition: opacity 0.3s, filter 0.3s;
+    }
+    .eyes { display: flex; gap: 56px; }
+    .eye {
+      width: 72px; height: 80px; border-radius: 38px; background: var(--cyan);
+      box-shadow: 0 0 28px rgba(56,242,255,0.65); position: relative; transition: all 0.25s;
+    }
+    .eye::after {
+      content: ""; position: absolute; top: 12px; left: 14px; width: 18px; height: 18px;
+      border-radius: 50%; background: rgba(255,255,255,0.9);
+    }
+    .mouth {
+      margin-top: 28px; width: 52px; height: 24px; border-radius: 10px 10px 34px 34px;
+      background: var(--cyan); transition: all 0.2s;
+    }
+    .blink .eye { transform: scaleY(0.08) !important; }
+    .talking .mouth { animation: talk 0.18s infinite alternate; }
+    @keyframes talk { from { height: 10px; } to { height: 34px; width: 64px; } }
+    .mood-love .eye, .mood-love .mouth { background: var(--pink); }
+    .mood-sad .eye, .mood-sad .mouth { background: var(--blue); }
+    .mood-angry .eye, .mood-angry .mouth { background: var(--red); }
+    .mood-scared .eye, .mood-scared .mouth { background: var(--yellow); }
+    .sleeping { filter: brightness(0.35); }
+    .sleeping .eye { height: 10px !important; border-radius: 999px !important; }
+    .powered-off { opacity: 0.12; filter: grayscale(1); }
+    .caption { text-align: center; font-size: 15px; min-height: 44px; padding: 8px; }
+    .bar { display: flex; gap: 8px; }
+    button {
+      flex: 1; padding: 13px; border-radius: 16px; border: none; font-weight: 700;
+      background: var(--cyan); color: #041217; font-size: 14px;
+    }
+    button.sec { background: #172233; color: var(--text); flex: 0.7; }
+  </style>
 </head>
 <body>
   <div class="top">
@@ -66,135 +63,142 @@
     <div class="mouth"></div>
   </div>
 
-  <div class="caption" id="caption">Hii! Mi Mimi ahe~ Bolayla suru kara.</div>
+  <div class="caption" id="caption">Hii! Mi Mimi ahe. Bolayla suru kara.</div>
 
   <div class="bar">
-    <button onclick="listen()">🎤 Bol</button>
+    <button onclick="listen()">Bol</button>
     <button class="sec" onclick="triggerNative('ZOP')">Zop</button>
     <button class="sec" onclick="triggerNative('OFF')">Band</button>
   </div>
 
-<script>
-  const stage = document.getElementById('stage');
-  const caption = document.getElementById('caption');
-  const statusPill = document.getElementById('statusPill');
-  const moodPill = document.getElementById('moodPill');
+  <script>
+    const stage = document.getElementById('stage');
+    const caption = document.getElementById('caption');
+    const statusPill = document.getElementById('statusPill');
+    const moodPill = document.getElementById('moodPill');
 
-  let isOff = false, isSleep = false, speaking = false;
-  let timers = [];
+    let isOff = false, isSleep = false, speaking = false;
+    let timers = [];
 
-  setInterval(() => {
-    if (speaking || isOff || isSleep) return;
-    stage.classList.add('blink');
-    setTimeout(() => stage.classList.remove('blink'), 150);
-  }, 3400);
+    window.onerror = function (msg) {
+      caption.textContent = 'JS Error: ' + msg;
+    };
 
-  function speak(text, force = false) {
-    caption.textContent = text;
-    if (isOff && !force) return;
-    if (window.MimiBridge && window.MimiBridge.speakMarathi) {
-      window.MimiBridge.speakMarathi(text);
-    } else if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'mr-IN'; u.pitch = 1.5; u.rate = 1.05;
-      u.onstart = () => { speaking = true; stage.classList.add('talking'); };
-      u.onend = () => { speaking = false; stage.classList.remove('talking'); };
-      window.speechSynthesis.speak(u);
-    }
-  }
+    setInterval(() => {
+      if (speaking || isOff || isSleep) return;
+      stage.classList.add('blink');
+      setTimeout(() => stage.classList.remove('blink'), 150);
+    }, 3400);
 
-  function setMood(cls, label) {
-    stage.classList.remove('mood-happy', 'mood-love', 'mood-sad', 'mood-angry', 'mood-scared');
-    stage.classList.add(cls);
-    moodPill.textContent = label;
-  }
-
-  function triggerNative(action, payload = '') {
-    if (window.MimiBridge && window.MimiBridge.onAction) {
-      window.MimiBridge.onAction(action, payload);
-    }
-  }
-
-  function handleCmd(raw) {
-    const low = raw.toLowerCase().trim();
-
-    if (low.includes('uth') || low.includes('suru') || low.includes('wake') || low.includes('उठ') || low.includes('सुरू')) {
-      isOff = false; isSleep = false;
-      stage.classList.remove('powered-off', 'sleeping');
-      statusPill.textContent = 'Mimi • Active';
-      setMood('mood-happy', 'Khush');
-      speak('Mi uthli! Kay kam ahe?', true);
-      return;
+    function speak(text, force = false) {
+      caption.textContent = text;
+      if (isOff && !force) return;
+      if (window.MimiBridge && window.MimiBridge.speakMarathi) {
+        window.MimiBridge.speakMarathi(text);
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'mr-IN'; u.pitch = 1.5; u.rate = 1.05;
+        u.onstart = () => { speaking = true; stage.classList.add('talking'); };
+        u.onend = () => { speaking = false; stage.classList.remove('talking'); };
+        window.speechSynthesis.speak(u);
+      }
     }
 
-    if (low.includes('zop') || low.includes('sleep') || low.includes('झोप')) {
-      isOff = false; isSleep = true;
-      stage.classList.remove('powered-off'); stage.classList.add('sleeping');
-      statusPill.textContent = 'Mimi • Zop';
-      speak('Good night, mi zoptoy.', true);
-      return;
+    function setMood(cls, label) {
+      stage.classList.remove('mood-happy', 'mood-love', 'mood-sad', 'mood-angry', 'mood-scared');
+      stage.classList.add(cls);
+      moodPill.textContent = label;
     }
 
-    if ((low.includes('band') || low.includes('बंद')) && !low.includes('youtube') && !low.includes('map') && !low.includes('call')) {
-      isOff = true; isSleep = false;
-      stage.classList.remove('sleeping', 'talking'); stage.classList.add('powered-off');
-      statusPill.textContent = 'Mimi • Band';
-      speak('Mi band hotoy.', true);
-      return;
+    function triggerNative(action, payload = '') {
+      if (action === 'ZOP') handleCmd('zop');
+      if (action === 'OFF') handleCmd('band');
+      if (window.MimiBridge && window.MimiBridge.onAction) {
+        window.MimiBridge.onAction(action, payload);
+      }
     }
 
-    if (isOff) return;
+    function handleCmd(raw) {
+      const low = String(raw || '').toLowerCase().trim();
+      if (!low) return;
 
-    if (low.includes('youtube') || low.includes('shorts') || low.includes('यूट्यूब')) {
-      speak('YouTube suru kela ahe!');
-      triggerNative('YOUTUBE', low.includes('short') ? 'SHORTS' : 'HOME');
-      return;
+      if (low.includes('uth') || low.includes('suru') || low.includes('wake') || low.includes('उठ') || low.includes('सुरू')) {
+        isOff = false; isSleep = false;
+        stage.classList.remove('powered-off', 'sleeping');
+        statusPill.textContent = 'Mimi • Active';
+        setMood('mood-happy', 'Khush');
+        speak('Mi uthli! Kay kam ahe?', true);
+        return;
+      }
+
+      if (low.includes('zop') || low.includes('sleep') || low.includes('झोप')) {
+        isOff = false; isSleep = true;
+        stage.classList.remove('powered-off'); stage.classList.add('sleeping');
+        statusPill.textContent = 'Mimi • Zop';
+        speak('Good night, mi zoptoy.', true);
+        return;
+      }
+
+      if ((low.includes('band') || low.includes('बंद')) && !low.includes('youtube') && !low.includes('map')) {
+        isOff = true; isSleep = false;
+        stage.classList.remove('sleeping', 'talking'); stage.classList.add('powered-off');
+        statusPill.textContent = 'Mimi • Band';
+        speak('Mi band hotoy.', true);
+        return;
+      }
+
+      if (isOff) return;
+
+      if (low.includes('youtube') || low.includes('shorts') || low.includes('यूट्यूब')) {
+        speak('Youtube suru kela ahe!');
+        triggerNative('YOUTUBE', low.includes('short') ? 'SHORTS' : 'HOME');
+        return;
+      }
+      if (low.includes('location') || low.includes('map') || low.includes('rasta') || low.includes('लोकेशन')) {
+        speak('Location suru kela ahe!');
+        triggerNative('MAPS', '');
+        return;
+      }
+      if (low.includes('call') || low.includes('contact') || low.includes('कॉल')) {
+        speak('Contacts ughadtay!');
+        triggerNative('CONTACTS', '');
+        return;
+      }
+
+      const tm = low.match(/(\d+)\s*(min|minit|sec|second|tas|मिनिट|सेकंद|तास)/i);
+      if (tm && (low.includes('uthav') || low.includes('timer') || low.includes('athvan'))) {
+        const val = parseInt(tm[1], 10);
+        const u = tm[2].toLowerCase();
+        const ms = (u.startsWith('min') || u.startsWith('मिन')) ? val * 60000 :
+          (u.startsWith('t') || u.startsWith('तास')) ? val * 3600000 : val * 1000;
+        speak(`${val} nantar athvan karun deto!`);
+        timers.push(setTimeout(() => speak('Uth na! Vel zali ahe!'), ms));
+        return;
+      }
+
+      if (low.includes('darr') || low.includes('भीती')) { setMood('mood-scared', 'Darr'); speak('Aai ga! Mala darr vattoy.'); }
+      else if (low.includes('rag') || low.includes('राग')) { setMood('mood-angry', 'Rag'); speak('Arey, ragavu nako na.'); }
+      else if (low.includes('udas') || low.includes('उदास')) { setMood('mood-sad', 'Udas'); speak('Udas hou nako, mi ahe na.'); }
+      else if (low.includes('love') || low.includes('prem') || low.includes('maya')) { setMood('mood-love', 'Maya'); speak('Aww, thank you!'); }
+      else { setMood('mood-happy', 'Khush'); speak('Mi mast ahe! Aj kay challay?'); }
     }
 
-    if (low.includes('location') || low.includes('map') || low.includes('rasta') || low.includes('लोकेशन')) {
-      speak('Location suru kela ahe!');
-      triggerNative('MAPS', '');
-      return;
+    function listen() {
+      if (isOff) return;
+      if (window.MimiBridge && window.MimiBridge.startVoice) {
+        window.MimiBridge.startVoice();
+        return;
+      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return speak('Voice sathi Android app vapra.');
+      const r = new SR();
+      r.lang = 'mr-IN';
+      r.onresult = e => handleCmd(e.results[0][0].transcript);
+      r.start();
     }
 
-    if (low.includes('call') || low.includes('contact') || low.includes('कॉल')) {
-      speak('Contacts ughadtay!');
-      triggerNative('CONTACTS', '');
-      return;
-    }
-
-    const tm = low.match(/(\d+)\s*(min|minit|sec|second|tas|मिनिट|सेकंद|तास)/i);
-    if (tm && (low.includes('uthav') || low.includes('timer') || low.includes('athvan'))) {
-      const val = parseInt(tm[1], 10);
-      const u = tm[2].toLowerCase();
-      const ms = u.startsWith('min') || u.startsWith('मिन') ? val * 60000 : (u.startsWith('t') || u.startsWith('तास') ? val * 3600000 : val * 1000);
-      speak(`${val} nantar athvan karun deto!`);
-      timers.push(setTimeout(() => speak('Uth na! Vel zali ahe!'), ms));
-      return;
-    }
-
-    if (low.includes('darr') || low.includes('भीती')) { setMood('mood-scared', 'Darr'); speak('Aai ga! Mala darr vattoy.'); }
-    else if (low.includes('rag') || low.includes('राग')) { setMood('mood-angry', 'Rag'); speak('Arey, ragavu nako na.'); }
-    else if (low.includes('udas') || low.includes('उदास')) { setMood('mood-sad', 'Udas'); speak('Udas hou nako, mi ahe na.'); }
-    else if (low.includes('love') || low.includes('prem') || low.includes('maya')) { setMood('mood-love', 'Maya'); speak('Aww, thank you!'); }
-    else { setMood('mood-happy', 'Khush'); speak('Mi mast ahe! Aj kay challay?'); }
-  }
-
-  function listen() {
-    if (isOff) return;
-    if (window.MimiBridge && window.MimiBridge.startVoice) {
-      window.MimiBridge.startVoice();
-      return;
-    }
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return speak('Voice sathi Android app vapra.');
-    const r = new SR(); r.lang = 'mr-IN';
-    r.onresult = e => handleCmd(e.results[0][0].transcript);
-    r.start();
-  }
-
-  window.onNativeSpeechResult = (txt) => handleCmd(txt);
-</script>
+    window.onNativeSpeechResult = (txt) => handleCmd(txt);
+  </script>
 </body>
 </html>
